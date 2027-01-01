@@ -8,6 +8,8 @@ const sectorScript = read("sector.js");
 const appScript = read("app.js");
 const sectorStyle = read("sector.css");
 const homeStyle = read("styles.css");
+const directory = read("opportunities.html");
+const directoryScript = read("opportunities.js");
 
 const expected = [
   "construction", "real-estate", "stock-market", "capital", "minerals",
@@ -15,7 +17,7 @@ const expected = [
   "logistics", "franchise-business-partners"
 ];
 
-for (const file of ["index.html", "styles.css", "app.js", "sector.html", "sector.css", "sector.js"]) {
+for (const file of ["index.html", "styles.css", "app.js", "sector.html", "sector.css", "sector.js", "opportunities.html", "opportunities.css", "opportunities.js"]) {
   assert.ok(existsSync(new URL("../" + file, import.meta.url)), `Missing required file: ${file}`);
 }
 
@@ -37,5 +39,9 @@ assert.ok(appScript.includes('addEventListener("submit"'), "Updates form interac
 assert.ok(sectorStyle.includes("@media"), "Sector page responsive styles missing");
 assert.ok(homeStyle.includes("@media"), "Home page responsive styles missing");
 assert.ok(!home.includes("photo-149金融"), "Invalid image URL remains in home page");
+assert.ok(home.includes('href="opportunities.html"'), "Home page is not linked to the sector directory");
+assert.ok(directory.includes('id="directoryGrid"'), "Directory grid missing");
+assert.ok(directoryScript.includes('addEventListener("input"'), "Directory filters missing");
+assert.ok(directoryScript.includes("sector.html?sector="), "Directory sector routes missing");
 
 console.log(`Website integrity checks passed: ${expected.length} sector routes, core sections, interactions and responsive styles.`);
